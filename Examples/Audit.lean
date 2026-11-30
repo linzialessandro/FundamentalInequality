@@ -196,3 +196,12 @@ It must not appear among the `Examples` library roots in `lakefile.toml`.
 #print axioms PadicSqrtP.ramificationIdx_mul_inertiaDeg_eq_finrank
 #print axioms PadicSqrtP.stage3_ramificationIdx_mul_inertiaDeg_eq_finrank
 #print axioms PadicSqrtP.inertiaDeg_eq_one_from_stage3
+
+#print axioms HenselianLocalRing.of_henselianRing
+#print axioms ValuativeRel.IsHenselian
+#print axioms ValuativeRel.IsHenselian.mk
+#print axioms ValuativeRel.IsHenselian.henselianLocalRing
+#print axioms ValuativeRel.instIsHenselianOfIsNonarchimedeanLocalField
+#print axioms ValuativeRel.isAdic_maximalIdeal
+#print axioms ValuativeRel.IsHenselian.of_completeSpace_of_isDiscrete
+#print axioms PadicSqrtP.isHenselian

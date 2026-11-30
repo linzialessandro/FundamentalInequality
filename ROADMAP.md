@@ -181,7 +181,14 @@ Kuhlmann defines the defect through the henselization (§11.1) and proves
 Ostrowski's sum by passing to henselizations (§7.9). So henselian fields come
 first in the order below.
 
-## Stage 4: henselian valued fields (planned)
+## Stage 4: henselian valued fields (4A complete)
+
+Stage 4A defines `ValuativeRel.IsHenselian` through `HenselianLocalRing 𝒪[K]`.
+`FundamentalInequality/Henselian/Complete.lean` identifies the maximal-ideal-adic
+topology with the valuation topology on the ring of integers in the discrete,
+rank-at-most-one case. It deduces henselianity when the field is complete,
+including for the trivial valuation. `PadicSqrtP.isHenselian` applies this to
+`ℚ_[p]` for each prime `p`.
 
 - **Statement.** Kuhlmann calls `K` henselian when the valuation extends
   uniquely to every algebraic extension (§7.8; Lemma 7.33 reduces this to finite
@@ -203,11 +210,10 @@ first in the order below.
   - `Mathlib/RingTheory/Valuation/RamificationGroup.lean`:
     `ValuationSubring.decompositionSubgroup`, which Kuhlmann's construction of
     the henselization as a decomposition field needs.
-- **Missing.** A henselian valued-field class stated with `ValuativeRel`; the
-  equivalence with unique extension for valuations of arbitrary rank; the
-  henselization and its immediacy (none found).
-- **Difficulty.** XL. The complete rank-one case is close to what Stage 1's
-  bridge already proves and can come first.
+- **Remaining.** Stages 4B–4D cover the valuation-extension API, the equivalence
+  with unique extension for valuations of arbitrary rank, and the construction
+  and immediacy of the henselization.
+- **Difficulty.** XL for the full stage.
 
 ## Stage 5: Ostrowski's sum over all extensions (planned)
 

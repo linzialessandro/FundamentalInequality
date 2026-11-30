@@ -69,10 +69,11 @@ along `mapValueGroupWithZero F L` by `Subgroup.index_map_of_injective`.
 ## Scope
 
 The library proves the inequality for one valuative extension and the equality
-`e f = [L:K]` when the base is complete, discrete, and rank at most one. It does
-not prove Ostrowski's sum over several extensions, henselianity or
-henselization results, uniqueness of extension as a new general theorem, the
-defect, or a comparison with `Ideal.ramificationIdx` and `Ideal.inertiaDeg`.
+`e f = [L:K]` when the base is complete, discrete, and rank at most one. Under the
+same hypotheses, `ValuativeRel.IsHenselian.of_completeSpace_of_isDiscrete`
+proves that the valuation ring is henselian. The remaining roadmap covers Ostrowski's sum over
+several extensions, henselization, general uniqueness of extension, the defect,
+and comparison with `Ideal.ramificationIdx` and `Ideal.inertiaDeg`.
 For local fields the new equality overlaps with
 `TauCeti.ramificationIndex_mul_inertiaDegree`; Tau Ceti is neither imported nor
 restated. The planned work beyond this scope is in [`ROADMAP.md`](ROADMAP.md).
