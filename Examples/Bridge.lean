@@ -6,6 +6,8 @@ Authors: Demetrios Chiuratto Agourakis
 module
 
 public import FundamentalInequality
+import FundamentalInequality.Comap
+import Mathlib.FieldTheory.IntermediateField.Basic
 
 /-!
 # Compatibility of local residue-field maps with Linzi's residue degree
@@ -15,6 +17,16 @@ with the canonical structure map used by `ValuativeExtension.inertiaDeg`.
 The ramification index is not redefined: later example files use
 `ValuativeExtension.ramificationIdx` directly.
 -/
+
+open scoped ValuativeRel in
+-- Use the ambient valuation to compare two elements of an intermediate field.
+example {K L : Type*} [Field K] [Field L] [Algebra K L] [ValuativeRel L]
+    (E : IntermediateField K L) (x y : E) :
+    letI := ValuativeRel.comap (algebraMap E L)
+    (x : L) ≤ᵥ (y : L) ↔ x ≤ᵥ y := by
+  let := ValuativeRel.comap (algebraMap E L)
+  have := ValuativeExtension.of_comap E L
+  exact ValuativeExtension.vle_iff_vle x y (B := L)
 
 @[expose] public section
 noncomputable section

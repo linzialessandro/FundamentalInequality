@@ -7,6 +7,7 @@ module
 
 public import Examples.ArtinSchreierDefect
 public import Examples.PadicSqrtP
+import FundamentalInequality.Comap
 
 /-!
 # Axiom audit for the worked examples
@@ -28,6 +29,8 @@ It must not appear among the `Examples` library roots in `lakefile.toml`.
 #print axioms ValuativeExtension.ramificationIdx_mul_ramificationIdx
 #print axioms ValuativeExtension.inertiaDeg_mul_inertiaDeg
 #print axioms ValuativeExtension.comp
+#print axioms ValuativeRel.comap
+#print axioms ValuativeExtension.of_comap
 #print axioms ValuativeExtension.instIsLocalHomInteger
 #print axioms ValuativeExtension.instIsScalarTowerInteger
 #print axioms ValuativeExtension.instNormalUnitsValueGroupWithZero
