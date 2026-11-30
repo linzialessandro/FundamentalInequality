@@ -61,6 +61,7 @@ It must not appear among the `Examples` library roots in `lakefile.toml`.
 #print axioms ArtinSchreierBridge.absoluteValue_rpow
 #print axioms ArtinSchreierBridge.absoluteValue_rpow_apply
 #print axioms ArtinSchreierBridge.unique_valuativeRel_of_complete
+#print axioms ValuativeExtension.iff_comap_valuationSubring_eq
 #print axioms ArtinSchreierBridge.Extensions
 #print axioms ArtinSchreierBridge.extensionWeight
 #print axioms ArtinSchreierBridge.sum_eq_of_unique

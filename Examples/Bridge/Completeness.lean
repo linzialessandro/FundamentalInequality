@@ -6,6 +6,7 @@ Authors: Demetrios Chiuratto Agourakis
 module
 
 public import Examples.Bridge
+public import FundamentalInequality.ValuationSubring
 public import Mathlib.Algebra.Group.Int.Units
 public import Mathlib.Analysis.AbsoluteValue.Equivalence
 public import Mathlib.Analysis.Normed.Unbundled.SpectralNorm
@@ -194,6 +195,18 @@ open scoped ValuativeRel BigOperators
 /-- All compatible valuation extensions, identified by their valuative relations. -/
 def Extensions (K L : Type*) [Field K] [Field L] [Algebra K L] [ValuativeRel K] :=
   {v : ValuativeRel L // letI := v; ValuativeExtension K L}
+
+-- A valuation subring of L gives a compatible relation exactly when it lies over the base ring.
+example (K L : Type*) [Field K] [Field L] [Algebra K L] [ValuativeRel K]
+    (A : ValuationSubring L) :
+    letI := ValuativeRel.ofValuation A.valuation
+    ValuativeExtension K L ↔ A.comap (algebraMap K L) = (valuation K).valuationSubring := by
+  let := ValuativeRel.ofValuation A.valuation
+  have := Valuation.Compatible.ofValuation A.valuation
+  have hA : (valuation L).valuationSubring = A :=
+    ((Valuation.isEquiv_iff_valuationSubring _ _).mp
+      (ValuativeRel.isEquiv (valuation L) A.valuation)).trans A.valuationSubring_valuation
+  rw [ValuativeExtension.iff_comap_valuationSubring_eq, hA]
 
 def extensionWeight {K L : Type*} [Field K] [Field L] [Algebra K L]
     [ValuativeRel K] (w : Extensions K L) : ℕ :=
