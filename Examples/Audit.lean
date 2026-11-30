@@ -5,6 +5,7 @@ Authors: Demetrios Chiuratto Agourakis
 -/
 module
 
+public import FundamentalInequality.ExtensionExistence
 public import Examples.ArtinSchreierDefect
 public import Examples.PadicSqrtP
 
@@ -36,6 +37,8 @@ It must not appear among the `Examples` library roots in `lakefile.toml`.
 #print axioms ValuativeExtension.exists_sub_val_lt
 #print axioms ValuativeExtension.span_eq_top_of_completeSpace
 #print axioms ValuativeExtension.ramificationIdx_mul_inertiaDeg_eq_finrank
+#print axioms ValuationSubring.exists_comap_eq
+#print axioms ValuativeExtension.exists_valuativeRel
 #print axioms ArtinSchreier.polynomial
 #print axioms ArtinSchreier.eval_polynomial
 #print axioms ArtinSchreier.derivative_polynomial

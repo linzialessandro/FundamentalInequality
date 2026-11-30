@@ -24,4 +24,4 @@ globs = ["FundamentalInequality.*"]
 [[lean_lib]]
 name = "Examples"
 roots = ["Examples.ArtinSchreier", "Examples.Bridge", "Examples.ArtinSchreierDefect",
-  "Examples.PadicSqrtP"]
+  "Examples.PadicSqrtP", "Examples.ExtensionExistence"]
