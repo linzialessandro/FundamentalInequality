@@ -465,7 +465,8 @@ stated):
   (`isPGroup_valueGroupQuotient_of_isProPGroup`,
   `isPGroup_valueGroupQuotient_of_isPurelyInseparable_residueExpChar`; arbitrary-degree Galois
   pro-`p` or purely inseparable extensions).
-- `FundamentalInequality/Ramification/RamificationFieldP.lean`: **Kuhlmann, Theorem 7.16**
+- `FundamentalInequality/Ramification/RamificationGroupP.lean` and `RamificationFieldP.lean`:
+  **Kuhlmann, Theorem 7.16**
   (`isProPGroup_ramificationGroup`, `isProPGroup_gal_separableClosure_over_ramificationField`,
   `isPGroup_valueGroupQuotient_ramificationField`,
   `isPurelyInseparable_residueField_ramificationField` for arbitrary normal algebraic `L/K`;
@@ -474,13 +475,15 @@ stated):
 - `FundamentalInequality/Ramification/RamificationTower.lean`: **Kuhlmann, Corollary 7.17**
   (`exists_tower_normal_finrank_eq_residueExpChar`,
   `exists_tower_artinSchreier_or_purelyInseparable` for finite subextensions `V ≤ K₀ ≤ K₁ ≤ L`).
-- `FundamentalInequality/Ramification/RamificationPairing.lean` and `RamificationSylow.lean`:
+- `FundamentalInequality/Ramification/InertiaPairing.lean`, `RamificationPairing.lean` and
+  `RamificationSylow.lean`:
   ramification character pairing `inertiaPairingHom`, `ramificationPairingVHom`, commutativity of
   `Gal(V/T) ≃* G^i/G^r` (`isMulCommutative_gal_ramificationField_over_inertiaField`), pro-`p'`
   property (`isProPPrimeGroup_gal_ramificationField_over_inertiaField`), and **Kuhlmann,
   Lemma 7.18** (`sylow_eq_ramificationGroup_of_finite` for finite normal `L/K`;
   `le_ramificationGroup_of_isProPGroup` for arbitrary normal algebraic `L/K`).
-- `FundamentalInequality/Ramification/TameCore.lean` and `TameQuotient.lean`: **Kuhlmann,
+- `FundamentalInequality/Ramification/TameFinite.lean`, `TameAbelian.lean`, `TameCore.lean` and
+  `TameQuotient.lean`: **Kuhlmann,
   Theorem 7.19** (`residueField_ramificationField_surjective`, `residueFieldInertiaEquivRamification`,
   `isPPrimeGroup_valueGroupQuotient_ramificationField_over_inertiaField`,
   `valueGroupSubgroup_ramificationField_eq_pPrimeDivisibleClosure`,
@@ -489,7 +492,8 @@ stated):
   `finrank_eq_ramificationIdx_and_inertiaDeg_eq_one_of_subextension`,
   `mem_fixingSubgroup_iff_ramificationPairingVHom_eq_one` for arbitrary normal algebraic `L/K`,
   plus `gal_ramificationField_over_inertiaField_mulEquiv_valueGroupQuotient` when `V/T` is finite).
-- `FundamentalInequality/Ramification/RamificationRestrict.lean` and `RamificationSynopsis.lean`:
+- `FundamentalInequality/Ramification/RamificationRestrict.lean`, `RamificationProPPrime.lean` and
+  `RamificationSynopsis.lean`:
   **Kuhlmann, Lemma 7.20** (`ValuationSubring.map_restrictNormalHom_ramificationGroup`,
   `ValuationSubring.ramificationField_inf_eq_lift`, `ValuativeRel.ramificationField_inf_eq_lift`,
   arbitrary normal algebraic `L/K`) and **Kuhlmann, Corollaries 7.21–7.22**
