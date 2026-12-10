@@ -43,7 +43,7 @@ Difficulty: **S** (a few hundred lines), **M** (one substantial file),
 | 4 | Henselian valued fields: uniqueness of extension, henselization (Kuhlmann §7.8, Ch. 9) | done (4A–4D) | XL |
 | 5 | Ostrowski's sum `∑ eᵢ fᵢ ≤ [L:K]` over all extensions (Kuhlmann §7.9) | done | L |
 | 6 | Defect: definition, defectless extensions and fields, Lemma of Ostrowski (Kuhlmann Ch. 11) | 6A done; 6B planned | L–XL |
-| 7 | Ramification theory: decomposition, inertia, ramification fields (Kuhlmann Ch. 7) | 7A done; 7B §7.5 done, §7.7 pending | XL |
+| 7 | Ramification theory: decomposition, inertia, ramification fields (Kuhlmann Ch. 7) | 7A done; 7B §7.5 done, §7.7 partial (Lemma 7.32 pending) | XL |
 | 8 | Tame and purely wild extensions, tame fields (Kuhlmann Ch. 13); long-term target | planned | XL |
 | 9 | Upstreaming to Mathlib | planned, runs alongside 2–8 | — |
 
@@ -390,7 +390,7 @@ intermediate fields of `AlgebraicClosure K / K`):
 - **Difficulty.** L for Stage 6A (done). Stage 6B is now unblocked with respect to the
   ramification-field theory (Theorem 7.16 / Theorem 7.19 landed in Stage 7B §7.5), so it is L–XL.
 
-## Stage 7: ramification theory of valued fields (7A done; 7B §7.5 done, §7.7 pending)
+## Stage 7: ramification theory of valued fields (7A done; 7B §7.5 done, §7.7 partial)
 
 Stage 7A is complete in full generality for arbitrary-degree (not necessarily finite),
 arbitrary-rank, arbitrary-characteristic normal algebraic valuative extensions `L/K` (separable
@@ -511,15 +511,36 @@ stated):
 - `Examples/RamificationField.lean`: trivial and residue-characteristic-zero checks plus generic
   instantiations of every landed §7.5 theorem.
 
+- §7.7 Absolute ramification theory (landed: Theorem 7.27, Lemmas 7.28–7.31), for a henselian
+  valued field `K` with the unique extension of the valuation to `AlgebraicClosure K`:
+  - `FundamentalInequality/Ramification/Absolute.lean`: `absoluteInertiaField`,
+    `absoluteRamificationField` (inertia and ramification field of `AlgebraicClosure K / K`),
+    **Kuhlmann, Theorem 7.27** a)–d) (`isGalois_absoluteInertiaField`,
+    `isGalois_absoluteRamificationField`, `mapValueGroupWithZero_absoluteInertiaField_surjective`,
+    `isSepClosed_residueField_absoluteInertiaField`, `absoluteInertiaFieldGalEquiv`,
+    `valueGroupSubgroup_absoluteRamificationField_eq_pPrimeDivisibleClosure`,
+    `residueFieldAbsoluteInertiaEquivRamification`,
+    `isProPPrimeGroup_gal_absoluteRamificationField_over_absoluteInertiaField`,
+    `isProPGroup_gal_separableClosure_over_absoluteRamificationField`), with Lemma 6.44 for
+    algebraically closed valued fields as a helper.
+  - `AbsoluteProps.lean`: **Lemma 7.28** (`L^i = L.K^i`, `L^r = L.K^r` for algebraic `L/K`),
+    **Lemma 7.29** (separability, defectlessness, `[K₁ : K₀] = e f`, `e` prime to `p` below `K^r`),
+    **Lemma 7.31** (`(L/K)^i = L ∩ K^i`, `(L/K)^r = L ∩ K^r` for normal `L`).
+  - `AbsoluteImmediate.lean`: **Lemma 7.30** (`L^i = L.K^i`, `L^r = L.K^r` for immediate
+    extensions of henselian fields).
+
 - **Remaining Stage 7B gaps.**
   - Remark 7.23 (explicit topological isomorphism / Pontryagin-type duality topology on
     `Hom(vV/vT, 𝓀[T]ˣ)`): skipped as non-essential; the algebraic isomorphism `ramificationPairingVEquiv`
     and faithfulness (Lemma 7.24, Corollary 7.25) are proved.
-  - §7.7 Absolute ramification theory (pending): absolute inertia field `K^i` and absolute
-    ramification field `K^r` inside `K^sep`, Theorem 7.27, and Lemmas 7.28–7.32 (needed by Stage 8).
+  - §7.7 Lemma 7.32 (`v(L ∩ K^i) = vK`, residue field of `L ∩ K^i` the relative separable closure,
+    `[L ∩ K^r : L ∩ K^i] = e₀`, for finite `L/K`) is not landed: a work-in-progress draft (does not
+    build yet, heartbeat timeouts) is on the branch `stage7b-wip-lemma-7-32` (file
+    `AbsoluteIntersection.lean`, about 1000 lines, needs splitting). It was left for the next
+    agy quota window.
 - **Kuhlmann.** Chapter 7: §7.1 "Basic definitions", §7.2 "Functorial properties", §7.3 "The
   decomposition field" (Stage 4D), §7.4 "The inertia field" (Stage 7A), §7.5 "The ramification
-  field" (Stage 7B, done), §7.7 "Absolute ramification theory" (Stage 7B, pending).
+  field" (Stage 7B, done), §7.7 "Absolute ramification theory" (Stage 7B, partial: Theorem 7.27 and Lemmas 7.28–7.31 done, Lemma 7.32 pending).
 - **Mathlib found.** `Mathlib/RingTheory/Valuation/RamificationGroup.lean`
   (`ValuationSubring.decompositionSubgroup`, `ValuationSubring.inertiaSubgroup`);
   `Mathlib/RingTheory/Invariant/Profinite.lean` (`Ideal.Quotient.stabilizerHom_surjective_of_profinite`);

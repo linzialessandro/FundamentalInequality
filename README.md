@@ -135,7 +135,7 @@ separable closure of `𝓀[K]` in `𝓀[L]`, `𝓀[L]/𝓀[T]` purely inseparabl
 checks the API on trivial extensions, `ℚ_[p](√p)`, the Artin–Schreier defect family, and general
 normal algebraic extensions. Stage 7B (§7.5, the ramification field `V`) is complete in full
 arbitrary-degree, arbitrary-rank, arbitrary-characteristic generality for normal algebraic
-extensions `L/K` (with §7.7 absolute ramification theory `K^i`, `K^r` still pending):
+extensions `L/K` (with §7.7 absolute ramification theory partly landed, see below):
 `ProPGroup.lean` and `ValueGroupPGroup.lean` define pro-`p` / pro-`p'` groups and `p'`-divisible
 closures and prove Kuhlmann's Lemma 7.15; `RamificationFieldP.lean` proves Theorem 7.16 (`G^r` is
 pro-`p`, `vL/vV` is a `p`-group, `𝓀[L]/𝓀[V]` is purely inseparable, `[L : V] = p^n` when finite,
@@ -150,8 +150,10 @@ of every finite subextension inside `V`); `Characters.lean` and `RestrictNormal.
 Lemma 7.24, Corollary 7.25 (faithfulness of the ramification pairing in both arguments), and
 Lemma 7.26; and `Examples/RamificationField.lean` instantiates every landed §7.5 result. Stage 6B
 (Ostrowski's Lemma 11.17 and Theorem 11.23) is now unblocked with respect to the ramification
-field; the remaining roadmap covers Stage 7B §7.7 (absolute ramification theory `K^i`, `K^r`),
-Stage 6B, and tame extensions (Stage 8).
+field. Stage 7B §7.7 (absolute ramification theory) is partly landed: `Absolute.lean` defines the
+absolute inertia and ramification fields `K^i`, `K^r` of a henselian field and proves Theorem 7.27,
+`AbsoluteProps.lean` proves Lemmas 7.28, 7.29 and 7.31, and `AbsoluteImmediate.lean` proves
+Lemma 7.30. The remaining roadmap covers Lemma 7.32, Stage 6B, and tame extensions (Stage 8).
 For local fields the new equality overlaps with
 `TauCeti.ramificationIndex_mul_inertiaDegree`; Tau Ceti is neither imported nor
 restated. The planned work beyond this scope is in [`ROADMAP.md`](ROADMAP.md).
