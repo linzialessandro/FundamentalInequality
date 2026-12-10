@@ -133,9 +133,25 @@ Lemma 7.7, and Corollary 7.8; `ResidueSurjective.lean`, `InertiaField.lean`, and
 separable closure of `𝓀[K]` in `𝓀[L]`, `𝓀[L]/𝓀[T]` purely inseparable, and `[K₁ : K₀] =
 [𝓀[K₁] : 𝓀[K₀]]`, `e(K₁/K₀) = 1` for finite `Z ≤ K₀ ≤ K₁ ≤ T`); and `Examples/Ramification.lean`
 checks the API on trivial extensions, `ℚ_[p](√p)`, the Artin–Schreier defect family, and general
-normal algebraic extensions. The remaining roadmap covers Stage 7B (the ramification field `V` and
-absolute ramification theory `K^i`, `K^r`: Lemma 7.15–§7.7), Stage 6B (Ostrowski's Lemma 11.17
-and Theorem 11.23, waiting on Stage 7B), and tame extensions (Stage 8).
+normal algebraic extensions. Stage 7B (§7.5, the ramification field `V`) is complete in full
+arbitrary-degree, arbitrary-rank, arbitrary-characteristic generality for normal algebraic
+extensions `L/K` (with §7.7 absolute ramification theory `K^i`, `K^r` still pending):
+`ProPGroup.lean` and `ValueGroupPGroup.lean` define pro-`p` / pro-`p'` groups and `p'`-divisible
+closures and prove Kuhlmann's Lemma 7.15; `RamificationFieldP.lean` proves Theorem 7.16 (`G^r` is
+pro-`p`, `vL/vV` is a `p`-group, `𝓀[L]/𝓀[V]` is purely inseparable, `[L : V] = p^n` when finite,
+and `G^r = ⊥`, `V = ⊤` in residue characteristic `0`); `RamificationTower.lean` proves Corollary
+7.17; `RamificationPairing.lean` and `RamificationSylow.lean` prove Lemma 7.18 (`G^r` is the
+unique `p`-Sylow subgroup of `G^i` in the finite case and contains every closed pro-`p` subgroup
+of `G^i`); `TameCore.lean` and `TameQuotient.lean` prove Theorem 7.19 (`V/T` is an abelian pro-`p'`
+Galois extension, `𝓀[V] = 𝓀[T]`, `vV` is the `p'`-divisible closure of `vK` in `vL`, and
+`Gal(V/T) ≃* G^i/G^r ≃* Hom(vV/vT, 𝓀[T]ˣ)`); `RamificationRestrict.lean` and
+`RamificationSynopsis.lean` prove Lemma 7.20 and Corollaries 7.21–7.22 (including defectlessness
+of every finite subextension inside `V`); `Characters.lean` and `RestrictNormal.lean` prove
+Lemma 7.24, Corollary 7.25 (faithfulness of the ramification pairing in both arguments), and
+Lemma 7.26; and `Examples/RamificationField.lean` instantiates every landed §7.5 result. Stage 6B
+(Ostrowski's Lemma 11.17 and Theorem 11.23) is now unblocked with respect to the ramification
+field; the remaining roadmap covers Stage 7B §7.7 (absolute ramification theory `K^i`, `K^r`),
+Stage 6B, and tame extensions (Stage 8).
 For local fields the new equality overlaps with
 `TauCeti.ramificationIndex_mul_inertiaDegree`; Tau Ceti is neither imported nor
 restated. The planned work beyond this scope is in [`ROADMAP.md`](ROADMAP.md).

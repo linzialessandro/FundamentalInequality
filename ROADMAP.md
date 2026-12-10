@@ -43,7 +43,7 @@ Difficulty: **S** (a few hundred lines), **M** (one substantial file),
 | 4 | Henselian valued fields: uniqueness of extension, henselization (Kuhlmann §7.8, Ch. 9) | done (4A–4D) | XL |
 | 5 | Ostrowski's sum `∑ eᵢ fᵢ ≤ [L:K]` over all extensions (Kuhlmann §7.9) | done | L |
 | 6 | Defect: definition, defectless extensions and fields, Lemma of Ostrowski (Kuhlmann Ch. 11) | 6A done; 6B planned | L–XL |
-| 7 | Ramification theory: decomposition, inertia, ramification fields (Kuhlmann Ch. 7) | 7A done; 7B planned | XL |
+| 7 | Ramification theory: decomposition, inertia, ramification fields (Kuhlmann Ch. 7) | 7A done; 7B §7.5 done, §7.7 pending | XL |
 | 8 | Tame and purely wild extensions, tame fields (Kuhlmann Ch. 13); long-term target | planned | XL |
 | 9 | Upstreaming to Mathlib | planned, runs alongside 2–8 | — |
 
@@ -368,7 +368,7 @@ intermediate fields of `AlgebraicClosure K / K`):
   Artin–Schreier defect family for every prime `p`, and `IsDefectlessIn`, `IsDefectless`, `d = 1`
   on `ℚ_[p](√p)` / `ℚ_[p]`, plus separable DVR tower transitivity.
 
-- **Deferred to Stage 6B (waits on Stage 7B ramification theory).**
+- **Deferred to Stage 6B (now unblocked w.r.t. the ramification field by Stage 7B §7.5).**
   - Lemma 11.17 (Lemma of Ostrowski: `d(L/K, v) ∈ ℕ` is a power of the characteristic exponent of
     the residue field) and Corollaries 11.18–11.22 (including Lemmas 11.21–11.22 on the
     decomposition, inertia, and ramification fields).
@@ -387,10 +387,10 @@ intermediate fields of `AlgebraicClosure K / K`):
   `Mathlib/RingTheory/Valuation/RamificationGroup.lean`.
 - **Missing.** Any notion of defect or defectless extension or field (no match
   for `defect`, `defectless` or `henselization` in the Mathlib tree).
-- **Difficulty.** L for Stage 6A (done). Stage 6B waits on the ramification-field theory of
-  Stage 7B (Theorem 7.16 / Theorem 7.19), so it is XL.
+- **Difficulty.** L for Stage 6A (done). Stage 6B is now unblocked with respect to the
+  ramification-field theory (Theorem 7.16 / Theorem 7.19 landed in Stage 7B §7.5), so it is L–XL.
 
-## Stage 7: ramification theory of valued fields (7A done; 7B planned)
+## Stage 7: ramification theory of valued fields (7A done; 7B §7.5 done, §7.7 pending)
 
 Stage 7A is complete in full generality for arbitrary-degree (not necessarily finite),
 arbitrary-rank, arbitrary-characteristic normal algebraic valuative extensions `L/K` (separable
@@ -455,22 +455,72 @@ or inseparable):
 - `Examples/Ramification.lean`: worked checks on trivial extensions, `ℚ_[p](√p) / ℚ_[p]`, the
   Artin–Schreier defect family, and general normal algebraic extensions.
 
-- **Deferred to Stage 7B.**
-  - §7.5 The ramification field: Lemma 7.15, Theorem 7.16 (`G^r` is a pro-`p`-group and `L/V` is a
-    `p`-extension), Corollary 7.17, Lemma 7.18, Theorem 7.19 (`V/T` abelian `p'`-extension,
-    characters `G^i/G^r ↪ Hom(vV/vK, (Lv)^×)`, value groups `vV`, residue field `Vv = Tv`),
-    Lemma 7.20 (restriction of `G^r` and `V` to normal subextensions), Corollaries 7.21–7.25, and
-    Lemma 7.26.
-  - §7.7 Absolute ramification theory: absolute inertia field `K^i` and absolute ramification
-    field `K^r` inside `K^sep`, Theorem 7.27, and Lemmas 7.28–7.32 (needed by Stage 8).
+Stage 7B (§7.5, the ramification field) is complete in full arbitrary-degree (normal algebraic),
+arbitrary-rank, arbitrary-characteristic generality (with finite-degree specializations where
+stated):
+
+- `FundamentalInequality/Ramification/ProPGroup.lean` and `ValueGroupPGroup.lean`: `IsPPrimeGroup`,
+  `pPrimeDivisibleClosure`, `IsProPGroup`, `IsProPPrimeGroup` (defined via finite quotients by open
+  normal subgroups), `isProPGroup_gal_iff_forall_finiteGalois`, and **Kuhlmann, Lemma 7.15**
+  (`isPGroup_valueGroupQuotient_of_isProPGroup`,
+  `isPGroup_valueGroupQuotient_of_isPurelyInseparable_residueExpChar`; arbitrary-degree Galois
+  pro-`p` or purely inseparable extensions).
+- `FundamentalInequality/Ramification/RamificationFieldP.lean`: **Kuhlmann, Theorem 7.16**
+  (`isProPGroup_ramificationGroup`, `isProPGroup_gal_separableClosure_over_ramificationField`,
+  `isPGroup_valueGroupQuotient_ramificationField`,
+  `isPurelyInseparable_residueField_ramificationField` for arbitrary normal algebraic `L/K`;
+  `isPGroup_ramificationGroup`, `exists_finrank_ramificationField_eq_pow` for finite normal `L/K`;
+  `ramificationGroup_eq_bot_of_charZero`, `ramificationField_eq_top_of_charZero` for `[CharZero 𝓀[K]]`).
+- `FundamentalInequality/Ramification/RamificationTower.lean`: **Kuhlmann, Corollary 7.17**
+  (`exists_tower_normal_finrank_eq_residueExpChar`,
+  `exists_tower_artinSchreier_or_purelyInseparable` for finite subextensions `V ≤ K₀ ≤ K₁ ≤ L`).
+- `FundamentalInequality/Ramification/RamificationPairing.lean` and `RamificationSylow.lean`:
+  ramification character pairing `inertiaPairingHom`, `ramificationPairingVHom`, commutativity of
+  `Gal(V/T) ≃* G^i/G^r` (`isMulCommutative_gal_ramificationField_over_inertiaField`), pro-`p'`
+  property (`isProPPrimeGroup_gal_ramificationField_over_inertiaField`), and **Kuhlmann,
+  Lemma 7.18** (`sylow_eq_ramificationGroup_of_finite` for finite normal `L/K`;
+  `le_ramificationGroup_of_isProPGroup` for arbitrary normal algebraic `L/K`).
+- `FundamentalInequality/Ramification/TameCore.lean` and `TameQuotient.lean`: **Kuhlmann,
+  Theorem 7.19** (`residueField_ramificationField_surjective`, `residueFieldInertiaEquivRamification`,
+  `isPPrimeGroup_valueGroupQuotient_ramificationField_over_inertiaField`,
+  `valueGroupSubgroup_ramificationField_eq_pPrimeDivisibleClosure`,
+  `ramificationPairingVEquiv : Gal(V/T) ≃* Hom(vV/vT, 𝓀[T]ˣ)`,
+  `inertiaQuotientRamificationEquivHom : G^i/G^r ≃* Hom(vV/vT, 𝓀[T]ˣ)`,
+  `finrank_eq_ramificationIdx_and_inertiaDeg_eq_one_of_subextension`,
+  `mem_fixingSubgroup_iff_ramificationPairingVHom_eq_one` for arbitrary normal algebraic `L/K`,
+  plus `gal_ramificationField_over_inertiaField_mulEquiv_valueGroupQuotient` when `V/T` is finite).
+- `FundamentalInequality/Ramification/RamificationRestrict.lean` and `RamificationSynopsis.lean`:
+  **Kuhlmann, Lemma 7.20** (`ValuationSubring.map_restrictNormalHom_ramificationGroup`,
+  `ValuationSubring.ramificationField_inf_eq_lift`, `ValuativeRel.ramificationField_inf_eq_lift`,
+  arbitrary normal algebraic `L/K`) and **Kuhlmann, Corollaries 7.21–7.22**
+  (`isProPPrimeGroup_gal_ramificationField_over_decompositionField`,
+  `finrank_eq_ramificationIdx_mul_inertiaDeg_mul_natCard_of_le_ramificationField`,
+  `isDefectlessIn_of_le_ramificationField`,
+  `natCard_extensions_eq_one_of_decompositionField_le`).
+- `FundamentalInequality/Ramification/Characters.lean` and `RestrictNormal.lean`: **Kuhlmann,
+  Lemma 7.24** (`ramificationPairingLeftHom`, `ramificationPairingLeftHom_injective`),
+  **Corollary 7.25** (`ramificationPairing_faithful_right`, `ramificationPairing_faithful_left`),
+  and **Lemma 7.26** (`ValuationSubring.restrictToNormalSubfield`,
+  `map_restrictToNormalSubfield_{decompositionSubgroup,inertiaGroup,ramificationGroup}_le`,
+  `lift_{decompositionField,inertiaField,ramificationField}_le_restrictScalars_inf` in both
+  `ValuationSubring` and `ValuativeRel` forms; arbitrary normal algebraic `L/K` and algebraic `L'/K'`).
+- `Examples/RamificationField.lean`: trivial and residue-characteristic-zero checks plus generic
+  instantiations of every landed §7.5 theorem.
+
+- **Remaining Stage 7B gaps.**
+  - Remark 7.23 (explicit topological isomorphism / Pontryagin-type duality topology on
+    `Hom(vV/vT, 𝓀[T]ˣ)`): skipped as non-essential; the algebraic isomorphism `ramificationPairingVEquiv`
+    and faithfulness (Lemma 7.24, Corollary 7.25) are proved.
+  - §7.7 Absolute ramification theory (pending): absolute inertia field `K^i` and absolute
+    ramification field `K^r` inside `K^sep`, Theorem 7.27, and Lemmas 7.28–7.32 (needed by Stage 8).
 - **Kuhlmann.** Chapter 7: §7.1 "Basic definitions", §7.2 "Functorial properties", §7.3 "The
   decomposition field" (Stage 4D), §7.4 "The inertia field" (Stage 7A), §7.5 "The ramification
-  field" (Stage 7B), §7.7 "Absolute ramification theory" (Stage 7B).
+  field" (Stage 7B, done), §7.7 "Absolute ramification theory" (Stage 7B, pending).
 - **Mathlib found.** `Mathlib/RingTheory/Valuation/RamificationGroup.lean`
   (`ValuationSubring.decompositionSubgroup`, `ValuationSubring.inertiaSubgroup`);
   `Mathlib/RingTheory/Invariant/Profinite.lean` (`Ideal.Quotient.stabilizerHom_surjective_of_profinite`);
   `Mathlib/FieldTheory/Galois/`.
-- **Difficulty.** L for Stage 7A (done); L–XL for Stage 7B.
+- **Difficulty.** L for Stage 7A (done); XL for Stage 7B (§7.5 done; §7.7 M–L).
 
 ## Stage 8: tame and purely wild extensions, tame fields (planned; long-term target)
 
